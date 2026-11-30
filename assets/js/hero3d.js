@@ -292,7 +292,7 @@
       var r = wrap.getBoundingClientRect();
       small = window.innerWidth < 900 || mq('(pointer: coarse)');
       if (small !== tierSmall) build(small);
-      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2) * qScale;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5) * qScale;
       var w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
       var cap = small ? 1300000 : 2400000; if (w * h > cap) { var k = Math.sqrt(cap / (w * h)); w = Math.round(w * k); h = Math.round(h * k); }
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -394,8 +394,8 @@
       var t = still ? 7.5 : Math.max(0, (now - t0) / 1000);
       var dtm = lastNow ? now - lastNow : 16; lastNow = now;
       if (!still && frames > 20) {                                    // adaptive quality: drop resolution if frames are slow
-        slow = slow * 0.95 + (dtm > 34 ? 1 : 0) * 0.05;
-        if (slow > 0.5 && qScale > 0.6) { qScale = 0.7; slow = 0; resize(); }
+        slow = slow * 0.95 + (dtm > 24 ? 1 : 0) * 0.05;
+        if (slow > 0.4 && qScale > 0.6) { qScale = Math.max(0.55, qScale - 0.2); slow = 0; resize(); }
       }
 
       gl.viewport(0, 0, W, H);

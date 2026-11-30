@@ -424,7 +424,7 @@
 
     /* ---------- sizing ---------- */
     function resize() {
-      var cw = Math.max(1, stage.clientWidth), ch = Math.max(1, stage.clientHeight), dpr = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2) * st.q;
+      var cw = Math.max(1, stage.clientWidth), ch = Math.max(1, stage.clientHeight), dpr = Math.min(window.devicePixelRatio || 1, 1.5) * st.q;
       var w = Math.max(2, Math.round(cw * dpr)), h = Math.max(2, Math.round(ch * dpr));
       var cap = lite ? 1300000 : 2600000; if (w * h > cap) { var kk = Math.sqrt(cap / (w * h)); w = Math.round(w * kk); h = Math.round(h * kk); }
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }

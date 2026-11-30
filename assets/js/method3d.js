@@ -246,7 +246,7 @@
     } catch (e) { if (DEBUG && window.console) console.warn('method3d shader error', e); return null; }
 
     var lite = mq('(max-width: 899px)') || mq('(pointer: coarse)');
-    var q = { dpr: Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2), slow: 0 };
+    var q = { dpr: Math.min(window.devicePixelRatio || 1, 1.5), slow: 0 };
     var st = { W: 2, H: 2, t: 0, last: 0, raf: 0, vis: false, lost: false, ps: -1, sp: -1, spS: -1, fresh: true, introS: 0, tall: false, hov: -1, railHov: -1,
       ptr: { x: 0, y: 0, on: false }, idle: false, px: 0, py: 0, ppx: 0, ppy: 0, key: '', scr: [], on: false, frames: 0 };
 
