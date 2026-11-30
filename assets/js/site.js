@@ -98,7 +98,16 @@
       header.classList.toggle('is-docked', want);
       if (!want && burger && burger.getAttribute('aria-expanded') === 'true') burger.click();
     }
-    function update() { header.classList.toggle('is-scrolled', window.scrollY > 8); dock(); }
+    /* Phones: the bar slides away while scrolling down and returns on any scroll up (or at the top / with the menu open). */
+    var phoneMq = window.matchMedia('(max-width: 639px)'), lastY = window.scrollY;
+    function autoHide() {
+      var y = window.scrollY, open = burger && burger.getAttribute('aria-expanded') === 'true';
+      if (!phoneMq.matches || y < 80 || open) header.classList.remove('is-hidden');
+      else if (y > lastY + 6) header.classList.add('is-hidden');
+      else if (y < lastY - 6) header.classList.remove('is-hidden');
+      if (Math.abs(y - lastY) > 6) lastY = y;
+    }
+    function update() { header.classList.toggle('is-scrolled', window.scrollY > 8); dock(); autoHide(); }
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', dock, { passive: true });
