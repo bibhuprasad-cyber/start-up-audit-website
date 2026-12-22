@@ -175,14 +175,14 @@
 
 /* Phones (and short landscape screens): original editorial section, no 3D. */
 .sa-edit { display: none; }
-@media (max-width: 639px), (max-height: 519px) {
+@media all {
   #services.a3d-section { background: #E5E4E2; border-bottom: 1px solid rgba(41,49,51,.2); }
   #services > .a3d { display: none !important; }
   #services > .sa-edit { display: block; }
 }
 
 /* Phones: the editorial Inside the Business in the HUD colours. Colours and frames only; spacing, type sizes, layout and photos are unchanged. */
-@media (max-width: 639px), (max-height: 519px) {
+@media all {
   #services.a3d-section { position: relative; border-bottom: 0;
     background: radial-gradient(ellipse 55% 30% at 88% 4%, rgba(0, 128, 128, .22), transparent 70%), radial-gradient(ellipse 55% 30% at 6% 96%, rgba(0, 128, 128, .14), transparent 70%), #293133; }
   #services.a3d-section::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;

@@ -54,8 +54,8 @@
   body[data-page="home"] #case-studies .bg-inverse-surface { box-shadow: inset 0 0 0 1px rgba(95, 208, 201, .5); }
   body[data-page="home"] #home-cta a.bg-inverse-surface { box-shadow: inset 0 0 0 1px #16b3ac; }
 }
-/* phones: the process section (original layout) in the same HUD colours */
-@media (max-width: 639px) {
+/* the process section (original layout) in the HUD colours */
+@media all {
   body[data-page="home"] #process { position: relative; border-bottom: 0; color: #E5E4E2;
     background: radial-gradient(ellipse 55% 45% at 82% 6%, rgba(0, 128, 128, .22), transparent 70%), radial-gradient(ellipse 50% 40% at 6% 96%, rgba(0, 128, 128, .12), transparent 70%), #293133; }
   body[data-page="home"] #process::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
