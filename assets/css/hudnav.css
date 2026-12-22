@@ -2,7 +2,6 @@
    and the "tap the screen" gate for the two pinned 3D stories (Inside the Business, the five-stage process).
    Everything is scoped to screens at least 640px wide, so the phone layout is untouched. */
 
-.sa-tap { display: none; }
 
 @media (min-width: 640px) {
   /* ---------- masthead: dark HUD glass over the hero ---------- */
@@ -62,33 +61,7 @@
 }
 @media (min-width: 1024px) { body[data-page="home"] #home-hero > .relative { min-height: calc(720px + var(--sa-header-h)); } }
 
-/* ---------- the pinned stories reach the top of the screen (the masthead is docked by then) ---------- */
-@media (min-width: 640px) and (min-height: 520px) {
-  .a3d { --a3d-top: 0px; }
-  #process { --m3d-top: 0px; }
-
-  /* idle: one screen tall, so a scroll simply carries on to the next page. A tap opens the pinned story. */
-  .a3d--ready.a3d--idle .a3d-track { height: var(--a3d-ph); }
-  #process.m3d--ready.m3d-idle { height: var(--m3d-ph); }
-  .a3d--ready.a3d--idle .a3d-hint, .a3d--ready.a3d--idle .a3d-rail,
-  #process.m3d--ready.m3d-idle .m3d-hint, #process.m3d--ready.m3d-idle .m3d-rail { display: none; }
-  .a3d--ready.a3d--idle .a3d-pin, #process.m3d--ready.m3d-idle > div:first-of-type { cursor: pointer; }
-
-  .sa-tap { display: inline-flex; position: absolute; z-index: 6; top: 22px; left: 50%; transform: translate(-50%, -10px); align-items: center; gap: 12px; padding: 13px 22px 13px 18px;
-    border: 1px solid rgba(22, 179, 172, .6); background: rgba(33, 41, 43, .74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; cursor: pointer;
-    font: 600 11px/1 "Inter", "SA Body", system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
-    opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity .6s ease, transform .8s var(--sa-ease), visibility 0s .8s, background-color .3s ease, border-color .3s ease; }
-  .sa-tap::before, .sa-tap::after { content: ""; position: absolute; width: 8px; height: 8px; border: 1px solid #5fd0c9; }
-  .sa-tap::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
-  .sa-tap::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
-  .sa-tap i { width: 9px; height: 9px; border-radius: 50%; background: #5fd0c9; box-shadow: 0 0 0 0 rgba(95, 208, 201, .55); animation: saTapPulse 1.9s ease-out infinite; }
-  .sa-tap:hover, .sa-tap:focus-visible { background: rgba(0, 128, 128, .8); border-color: #5fd0c9; outline: none; }
-  .a3d--ready.a3d--idle .sa-tap, #process.m3d--ready.m3d-idle .sa-tap { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
-    transition: opacity .7s ease .45s, transform .9s var(--sa-ease) .45s, visibility 0s, background-color .3s ease, border-color .3s ease; }
-  @keyframes saTapPulse { 0% { box-shadow: 0 0 0 0 rgba(95, 208, 201, .55); } 75%, 100% { box-shadow: 0 0 0 11px rgba(95, 208, 201, 0); } }
-}
-@media (prefers-reduced-motion: reduce) { .sa-tap i { animation: none; } body[data-hud] .sa-mobile:not([hidden]) { animation: none; } }
+@media (prefers-reduced-motion: reduce) { body[data-hud] .sa-mobile:not([hidden]) { animation: none; } }
 
 @media all {
   /* ---------- footer ---------- */
@@ -128,11 +101,13 @@
 /* ---------- sound button (Home) ---------- */
 .sa-sound { display: none; }
 @media (min-width: 640px) {
-  .sa-sound { position: fixed; left: 20px; bottom: 20px; z-index: 45; display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px 10px 12px; cursor: pointer;
+  .sa-sound { position: fixed; left: 14px; bottom: 16px; z-index: 45; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; cursor: pointer;
     background: rgba(33, 41, 43, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(229, 228, 226, .28); color: #E5E4E2;
     font: 600 10px/1 "Inter", system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase;
     opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .8s var(--sa-ease), border-color .3s ease, color .3s ease; }
   .sa-sound.is-in { opacity: 1; transform: none; }
+  /* compact: just the bars (the words stay for screen readers) so it never covers page content */
+  .sa-sound__t, .sa-sound__s { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .sa-sound::before { content: ""; position: absolute; left: -1px; top: -1px; width: 8px; height: 8px; border-left: 1px solid #16b3ac; border-top: 1px solid #16b3ac; }
   .sa-sound:hover, .sa-sound:focus-visible { border-color: #16b3ac; color: #fff; outline: none; }
   .sa-sound__eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }

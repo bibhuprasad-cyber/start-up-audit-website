@@ -1,15 +1,12 @@
-/* Home: live wireframe background behind every section below the hero (desktop). Added by bg3d.js as html.sa-bg3d-on. */
+/* Live wireframe background behind every section, on every page (desktop). Added by bg3d.js as html.sa-bg3d-on.
+   Sections become slightly see-through; the colours, text and photos on top are unchanged. */
 .sa-bg3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
 html.sa-bg3d-on .sa-bg3d { opacity: 1; }
-html.sa-bg3d-on body[data-page="home"] { background: #161c1e; }
-html.sa-bg3d-on body[data-page="home"] main#main { position: relative; z-index: 1; background: transparent; }
-html.sa-bg3d-on body[data-page="home"] .sa-footer { position: relative; z-index: 1; background: rgba(22, 28, 30, .86); }
-/* sections turn translucent so the wireframe shows through; colours of everything on top are unchanged */
-html.sa-bg3d-on body[data-page="home"] #services.a3d-section {
-  background: radial-gradient(ellipse 55% 30% at 88% 4%, rgba(0, 128, 128, .16), transparent 70%), rgba(27, 34, 36, .62); }
-html.sa-bg3d-on body[data-page="home"] #process {
-  background: radial-gradient(ellipse 55% 45% at 82% 6%, rgba(0, 128, 128, .16), transparent 70%), radial-gradient(ellipse 50% 40% at 6% 96%, rgba(0, 128, 128, .1), transparent 70%), rgba(27, 34, 36, .6); }
-html.sa-bg3d-on body[data-page="home"] #case-studies {
-  background: radial-gradient(ellipse 55% 45% at 82% 6%, rgba(0, 128, 128, .18), transparent 70%), radial-gradient(ellipse 50% 40% at 6% 96%, rgba(0, 128, 128, .1), transparent 70%), rgba(27, 34, 36, .6); }
-html.sa-bg3d-on body[data-page="home"] #home-cta {
-  background: radial-gradient(ellipse 60% 90% at 78% 50%, rgba(0, 128, 128, .4), transparent 70%), rgba(27, 34, 36, .55); }
+html.sa-bg3d-on body[data-hud] { background: #161c1e; }
+html.sa-bg3d-on body[data-hud] main#main { position: relative; z-index: 1; background: transparent; }
+html.sa-bg3d-on body[data-hud] .sa-footer { position: relative; z-index: 1; background-color: rgba(22, 28, 30, .86); }
+/* the colour layer of each section turns translucent; its teal glow gradients stay */
+html.sa-bg3d-on body[data-hud] main#main section { background-color: rgba(27, 34, 36, .6); }
+html.sa-bg3d-on body[data-hud] main#main section#home-hero, html.sa-bg3d-on body[data-hud] main#main section[class*="bg-inverse-surface"] { background-color: unset; }
+html.sa-bg3d-on body[data-hud] main#main section.bg-primary-container, html.sa-bg3d-on body[data-page="home"] #home-cta {
+  background-image: radial-gradient(ellipse 60% 90% at 78% 50%, rgba(0, 128, 128, .4), transparent 70%); background-color: rgba(27, 34, 36, .55); }

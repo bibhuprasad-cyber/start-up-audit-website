@@ -1,4 +1,4 @@
-/* Start-up Audit — Home: live wireframe background (desktop first).
+/* Start-up Audit — live wireframe background on every page (desktop first).
    A drifting lattice of nodes, edges and wireframe solids in the same teal line language as the hero, fixed behind every
    section below it. Self-contained WebGL1, no libraries, no network. The camera glides forward with scroll and the field
    wraps endlessly. It pauses while the hero covers the screen, when the tab is hidden, and falls back to the plain dark page
@@ -7,7 +7,7 @@
   'use strict';
   var doc = document, root = doc.documentElement;
   var mq = function (q) { return window.matchMedia ? window.matchMedia(q).matches : false; };
-  if (!doc.body || doc.body.getAttribute('data-page') !== 'home') return;
+  if (!doc.body || !doc.body.hasAttribute('data-hud')) return;                // Home, About and every inner page
   if (!mq('(min-width: 900px) and (min-height: 520px)')) return;           // desktop first; phones/tablets unchanged
   var reduce = mq('(prefers-reduced-motion: reduce)');
 
