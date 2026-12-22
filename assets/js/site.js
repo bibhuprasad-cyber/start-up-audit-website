@@ -88,12 +88,12 @@
     var header = doc.querySelector('[data-header]');
     if (!header) return;
     var home = doc.body.hasAttribute('data-hud') && doc.body.getAttribute('data-hud') !== 'site', hero = doc.getElementById('home-hero') || doc.querySelector('main section'), wide = window.matchMedia('(min-width: 640px)');
-    var burger = header.querySelector('.sa-burger');
+    var burger = header.querySelector('.sa-burger'), isHome = doc.body.getAttribute('data-page') === 'home';
     /* Home: once the hero has mostly scrolled away the masthead dissolves into a three-bar button; back at the hero it returns in full. */
     function dock() {
       if (!home || !hero) return;
       var docked = header.classList.contains('is-docked'), vh = window.innerHeight, b = hero.getBoundingClientRect().bottom;
-      var want = wide.matches && (docked ? b < vh * .72 : b < vh * .6);
+      var want = wide.matches && (isHome ? window.scrollY > (docked ? 40 : 90) : (docked ? b < vh * .72 : b < vh * .6));   // Home: the masthead scrolls away with the page, then the button appears
       if (want === docked) return;
       header.classList.toggle('is-docked', want);
       if (!want && burger && burger.getAttribute('aria-expanded') === 'true') burger.click();

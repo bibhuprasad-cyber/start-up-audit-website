@@ -98,6 +98,17 @@
   body[data-hud] .sa-mobile .sa-mobile__cta { background: rgba(0, 128, 128, .92); color: #fff; border: 1px solid #16b3ac; }
 }
 
+/* ---------- Home: no bar. The masthead is part of the landing, floats over the live scene and scrolls up with the page;
+   the three-bar button is fixed and appears once the masthead has gone. ---------- */
+@media (min-width: 640px) {
+  body[data-page="home"] .sa-header { position: absolute; background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  body[data-page="home"] .sa-header::after { display: none; }
+  body[data-page="home"] .sa-header .sa-brand, body[data-page="home"] .sa-header .sa-tag, body[data-page="home"] .sa-header .sa-nav a { text-shadow: 0 1px 14px rgba(10, 16, 18, .55); }
+  body[data-page="home"] .sa-burger { position: fixed; z-index: 60; }
+  body[data-page="home"] .sa-mobile { position: fixed; z-index: 60; }
+}
+@media (min-width: 1024px) { .sa-edit .select-none.leading-none { margin-bottom: 1.5rem; } }
+
 /* ---------- sound button (Home) ---------- */
 .sa-sound { display: none; }
 @media (min-width: 640px) {

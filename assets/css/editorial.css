@@ -29,3 +29,7 @@
 /* the section's own vertical rhythm on tablet and desktop (phones keep the rules in site.css) */
 @media (min-width: 640px) { #services.a3d-section { padding-block: 56px; } }
 @media (min-width: 1024px) { #services.a3d-section { padding-block: 150px; } }
+
+/* chapter 02: its text starts flush with the card's edge line, so give it room (tablet/desktop) */
+@media (min-width: 1024px) { #services .sa-chapter-track > .sa-chapter:nth-child(2) .grid > div:first-child { padding-left: 2.5rem; } }
+@media (min-width: 640px) { #services .sa-chapter-track > .sa-chapter > div:first-child { padding-left: 1.25rem; padding-right: 1.25rem; } }
