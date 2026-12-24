@@ -8,8 +8,8 @@
   var doc = document, root = doc.documentElement;
   var mq = function (q) { return window.matchMedia ? window.matchMedia(q).matches : false; };
   if (!doc.body || !doc.body.hasAttribute('data-hud')) return;                // Home, About and every inner page
-  if (!mq('(min-width: 900px) and (min-height: 520px)')) return;           // desktop first; phones/tablets unchanged
-  var reduce = mq('(prefers-reduced-motion: reduce)');
+  if (!mq('(min-height: 400px)')) return;                                 // every screen size (lighter on phones)
+  var reduce = mq('(prefers-reduced-motion: reduce)'), phone = mq('(max-width: 899px)');
 
   var canvas = doc.createElement('canvas');
   canvas.className = 'sa-bg3d'; canvas.setAttribute('aria-hidden', 'true');
@@ -95,10 +95,10 @@
   var zOff = 0, zTarget = 0, t0 = performance.now(), raf = 0, last = 0, heroBottom = 1e9, active = false, visibleHero = true;
   var hero = doc.getElementById('home-hero');
   function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    var dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.25);
     var w = Math.max(1, Math.round(window.innerWidth * dpr)), h = Math.max(1, Math.round(window.innerHeight * dpr));
     if (w === W && h === H) return; W = w; H = h; canvas.width = W; canvas.height = H;
-    proj = persp(0.95, W / H, 0.2, D + 2);
+    proj = persp(W / H < 1 ? 1.45 : 0.95, W / H, 0.2, D + 2);
   }
   function measure() {
     var y = window.scrollY || window.pageYOffset || 0;
@@ -134,7 +134,7 @@
   }
   function frame(now) {
     raf = 0; if (!active) return;
-    if (now - last >= 32) { last = now; draw(now); }            // ~30 fps is plenty for a background and keeps scrolling smooth
+    if (now - last >= (phone ? 42 : 32)) { last = now; draw(now); }            // ~30 fps is plenty for a background and keeps scrolling smooth
     raf = requestAnimationFrame(frame);
   }
   function start() { if (!active && !doc.hidden) { active = true; if (!raf) raf = requestAnimationFrame(frame); } }

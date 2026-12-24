@@ -144,5 +144,5 @@
   body[data-hud] .sa-burger { position: fixed; z-index: 60; top: 8px; right: 20px; }
   body[data-hud] .sa-mobile { position: fixed; z-index: 59; top: 54px; left: 0; right: 0; }
   body[data-page="home"][data-hud] main#main:not(.sp-main) { padding-top: 0; }
-  body[data-page="home"] #home-hero > .relative { padding-top: 54px; min-height: calc(520px + 54px); }
+  body[data-page="home"] #home-hero > .relative { padding-top: 54px; padding-bottom: 28px; min-height: 0; }
 }
