@@ -130,13 +130,19 @@
 }
 @media (prefers-reduced-motion: reduce) { .sa-sound.is-on .sa-sound__eq i { animation: none; height: 8px; } }
 
-/* phones: top bar slides away on scroll down, returns on scroll up */
-@media (max-width: 639px) {
-  .sa-header { transition: transform .35s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
-  .sa-header.is-hidden { transform: translateY(-110%); }
-}
-@media (prefers-reduced-motion: reduce) { .sa-header { transition: none; } }
-@media (min-width: 640px) {
+@media all {
   /* inner pages: the first section's background runs up under the floating masthead, so the header and the page read as one */
   body[data-hud]:not([data-page="home"]) main#main > section:first-child { margin-top: calc(-1 * var(--sa-header-h)); border-top: var(--sa-header-h) solid transparent; }
+}
+
+/* ---------- phones: same as tablet/desktop. No bar: the logo floats over the page and scrolls away with it;
+   the three-bar button stays fixed at the top right. ---------- */
+@media (max-width: 639px) {
+  body[data-hud] .sa-header { position: absolute; background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  body[data-hud] .sa-header::after { display: none; }
+  body[data-hud] .sa-header .sa-brand { text-shadow: 0 1px 14px rgba(10, 16, 18, .55); }
+  body[data-hud] .sa-burger { position: fixed; z-index: 60; top: 8px; right: 20px; }
+  body[data-hud] .sa-mobile { position: fixed; z-index: 59; top: 54px; left: 0; right: 0; }
+  body[data-page="home"][data-hud] main#main:not(.sp-main) { padding-top: 0; }
+  body[data-page="home"] #home-hero > .relative { padding-top: 54px; min-height: calc(520px + 54px); }
 }
